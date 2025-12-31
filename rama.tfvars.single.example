@@ -1,0 +1,40 @@
+# Example Terraform variables for single-node Rama cluster on GCP
+# Copy this file to rama.tfvars and fill in your values
+# Single-node is ideal for development and testing
+
+# GCP Project Configuration
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+zone       = "us-central1-a"
+
+# Cluster Configuration
+cluster_name = "dev-rama-cluster"
+single_node  = true
+
+# Network Configuration
+network_name = "default"
+allowed_ip_ranges = [
+  "0.0.0.0/0"  # WARNING: Change this to your IP range for production!
+]
+
+# SSH Configuration
+username       = "ubuntu"
+public_ssh_key = "~/.ssh/id_rsa.pub"
+
+# Rama Configuration
+rama_source_path    = "/path/to/rama-1.0.0.zip"
+license_source_path = "/path/to/license.lic"  # Optional, comment out if not using
+
+# Zookeeper Configuration (used by single node)
+zookeeper_url = "https://archive.apache.org/dist/zookeeper/zookeeper-3.8.3/apache-zookeeper-3.8.3-bin.tar.gz"
+
+# Single Node Machine Configuration
+single_node_machine_type = "n2-standard-4"
+supervisor_image         = "ubuntu-os-cloud/ubuntu-2204-lts"
+supervisor_disk_size_gb  = 100
+
+# Note: For single-node deployment, these variables are not used:
+# - zookeeper_num_nodes
+# - conductor_machine_type
+# - supervisor_num_nodes
+# - supervisor_machine_type
